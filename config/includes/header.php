@@ -26,10 +26,13 @@ if (!defined('BASE_URL')) {
     <div class="collapse navbar-collapse" id="mainNav">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item"><a class="nav-link" href="<?= BASE_URL ?>/index.php">Home</a></li>
-                <?php if (isset($_SESSION['user_id'])): ?>
+                        <?php if (isset($_SESSION['user_id'])): ?>
           <?php if (($_SESSION['role'] ?? '') === 'student'): ?>
             <li class="nav-item"><a class="nav-link" href="<?= BASE_URL ?>/help_requests.php">My Requests</a></li>
             <li class="nav-item"><a class="nav-link" href="<?= BASE_URL ?>/help_request_add.php">New Request</a></li>
+          <?php endif; ?>
+          <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
+            <li class="nav-item"><a class="nav-link" href="<?= BASE_URL ?>/admin_help_requests.php">Review Requests</a></li>
           <?php endif; ?>
           <li class="nav-item"><span class="navbar-text px-2"><?= htmlspecialchars($_SESSION['name'] ?? '') ?></span></li>
           <li class="nav-item"><a class="nav-link" href="<?= BASE_URL ?>/logout.php">Logout</a></li>
