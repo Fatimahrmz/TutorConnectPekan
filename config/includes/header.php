@@ -34,6 +34,7 @@ if (!defined('BASE_URL')) {
           <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
             <li class="nav-item"><a class="nav-link" href="<?= BASE_URL ?>/admin_dashboard.php">Dashboard</a></li>
             <li class="nav-item"><a class="nav-link" href="<?= BASE_URL ?>/admin_help_requests.php">Review Requests</a></li>
+            <li class="nav-item"><a class="nav-link" href="<?= BASE_URL ?>/admin_users.php">Users</a></li>
           <?php endif; ?>
           <li class="nav-item"><span class="navbar-text px-2"><?= htmlspecialchars($_SESSION['name'] ?? '') ?></span></li>
           <li class="nav-item"><a class="nav-link" href="<?= BASE_URL ?>/logout.php">Logout</a></li>
